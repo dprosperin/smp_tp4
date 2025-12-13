@@ -7,7 +7,7 @@
 
 #include "utilitaires.h"
 
-elementListe* ajouter(elementListe* teteListe, Personne nouv_personne);
+elementListe* ajouter(elementListe* teteListe, const Personne& nouvPersonne);
 void afficher(elementListe* teteListe);
 int rechercher(elementListe* teteListe, const Personne& personne);
 

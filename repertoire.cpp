@@ -4,44 +4,44 @@
 
 #include "repertoire.h"
 
-elementListe* ajouter(elementListe* teteListe, Personne nouvPersonne) {
-    auto elementSuivant = teteListe;
-    auto* elementPrecedent = teteListe;
+elementListe* ajouter(elementListe* teteListe, const Personne& nouvPersonne) {
+    auto it           = teteListe;
+    auto itPrecedent  = teteListe;
+    auto nouvElementListe         = creerElementListe(nouvPersonne);
 
-    while (elementSuivant-> suivant != nullptr
-        && comparerPersonne(elementSuivant->personne, nouvPersonne)) {
+    while (it->suivant != nullptr
+        && comparerPersonne(it->personne, nouvPersonne)) {
 
-        if (egalitePersonne(elementSuivant->personne, nouvPersonne )) {
+        if (egalitePersonne(it->personne, nouvPersonne)) {
             // La personne existe déjà
-            return nullptr;
+            return teteListe;
         }
 
-        elementSuivant = elementSuivant->suivant;
+        itPrecedent = it;
+        it = it->suivant;
     }
 
-    if (elementSuivant->suivant == nullptr) {
-        // On est à la fin de la liste
-        auto nouv_elementListe = new elementListe();
-        nouv_elementListe->personne = nouvPersonne;
-        nouv_elementListe->suivant = nullptr;
-        elementSuivant->precedent = nullptr;
-
+    if (egalitePersonne(it->personne, nouvPersonne)) {
+        // La personne existe déjà
         return teteListe;
     }
 
-    if (elementSuivant == teteListe) {
-        // On est en début de liste
-        auto nouv_elementListe = new elementListe();
-        nouv_elementListe->personne = nouvPersonne;
-        nouv_elementListe->suivant = teteListe;
-        elementSuivant->precedent = nullptr;
+    if (it->suivant == nullptr) {
+        // On est à la fin de la liste
+        it->suivant = nouvElementListe;
+        return teteListe;
+    }
 
-        return nouv_elementListe;
+    if (it == teteListe) {
+        // On est en début de liste
+        nouvElementListe->suivant = teteListe;
+        return nouvElementListe;
     }
 
     // On est entre 2 éléments
-    // on doit ajouter nouvPersonne avant elementSuivant
-
+    itPrecedent->suivant = nouvElementListe;
+    nouvElementListe->suivant = it;
+    return teteListe;
 }
 
 void afficher(elementListe *teteListe) {
@@ -69,10 +69,8 @@ int rechercher(elementListe *teteListe, const Personne& personne) {
 void detruire(elementListe *teteListe) {
     elementListe *it = teteListe;
     while (it != nullptr) {
-        // On sauvegarde la référence de l'élément suivant
-
-        // On supprime la personne
-        delete it->personne;
+        auto *it_temps = it;
         it = it->suivant;
+        delete it_temps;
     }
 }

@@ -7,9 +7,10 @@
  */
 
 
-#include <assert.h>
+#include <cassert>
 #include <iostream>
 
+#include "repertoire.h"
 #include "utilitaires.h"
 #include "utilitaire_generation.h"
 
@@ -68,10 +69,38 @@ int main() {
     assert(!comparerPersonne(personne3, personne7) && "personne3 est placée avant la personne7");
 
     /*  ============ Test ajouter ============ */
-    elementListe *repertoire1 = new elementListe();
+    // Cas la personne existe déjà
+    auto elementListe1 = creerElementListe(personne6);
+    auto teteListe = ajouter(elementListe1, personne6);
 
+    assert(
+        teteListe == elementListe1 && teteListe->suivant == nullptr &&
+        "La personne6 existe déjà en tête de liste");
 
-    delete repertoire1;
+    // Cas ajout en tête de liste
+    auto elementListe2 = creerElementListe(personne6);
+    auto teteListe2 = ajouter(elementListe2, personne7);
+
+    assert(
+        teteListe2 == elementListe2 &&
+        egalitePersonne(teteListe2->personne, personne7) &&
+        egalitePersonne(teteListe2->suivant->personne, personne6) &&
+        teteListe2->suivant->suivant == nullptr &&
+        "La personne7 est placée avent la personne6");
+
+    // Cas ajout en fin de liste
+    auto elementListe3 = creerElementListe(personne7);
+    auto teteListe3 = ajouter(elementListe3, personne6);
+
+    assert(
+        teteListe3 == elementListe3 &&
+        egalitePersonne(teteListe3->personne, personne6) &&
+        egalitePersonne(teteListe3->suivant->personne, personne7) &&
+        teteListe3->suivant->suivant == nullptr &&
+        "La personne6 est placée avent la personne7");
+
+    // Cas ajout entre deux éléments
+    //auto elementListe4 = creerElementListe(personne7);
 
 
 

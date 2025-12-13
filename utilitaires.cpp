@@ -17,13 +17,13 @@ Personne genererPersonne() {
     return *personne;
 }
 
-elementListe creerElementListe(Personne personne) {
+elementListe* creerElementListe(Personne personne) {
     auto nouv_elementListe       = new elementListe();
     nouv_elementListe->personne  = std::move(personne);
     nouv_elementListe->suivant   = nullptr;
     nouv_elementListe->precedent = nullptr;
 
-    return *nouv_elementListe;
+    return nouv_elementListe;
 }
 
 void affichagePersonne(const Personne& personne) {
