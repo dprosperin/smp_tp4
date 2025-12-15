@@ -1,5 +1,5 @@
 /*
- * Nom1 Nom2
+ * David PROSPERIN Riana Chauvet Raherimalala
  * TP4 
  * 
  * .......
@@ -48,9 +48,8 @@ int main() {
     cout << "=== personne3 ===" << endl;
     affichagePersonne(personne3);
 
-
     assert(comparerPersonne(personne5, personne3) && "personne5 est placée avant la personne3");
-    assert(!comparerPersonne(personne3, personne5) && "personne5 est placée avant la personne3");
+    assert(!comparerPersonne(personne3, personne5) && "personne3 est placée avant la personne5");
 
     Personne personne6;
     personne6.prenom = "Riana";
@@ -58,7 +57,7 @@ int main() {
     personne6.numero = "0533223399";
 
     assert(comparerPersonne(personne3, personne6) && "personne3 est placée avant la personne6");
-    assert(!comparerPersonne(personne6, personne3) && "personne3 est placée avant la personne6");
+    assert(!comparerPersonne(personne6, personne3) && "personne6 est placée avant la personne3");
 
     Personne personne7;
     personne7.prenom = "David";
@@ -66,7 +65,7 @@ int main() {
     personne7.numero = "0533223396";
 
     assert(comparerPersonne(personne7, personne3) && "personne3 est placée avant la personne7");
-    assert(!comparerPersonne(personne3, personne7) && "personne3 est placée avant la personne7");
+    assert(!comparerPersonne(personne3, personne7) && "personne7 est placée avant la personne3");
 
     /*  ============ Test ajouter ============ */
     // Cas la personne existe déjà
@@ -77,32 +76,38 @@ int main() {
         teteListe == elementListe1 && teteListe->suivant == nullptr &&
         "La personne6 existe déjà en tête de liste");
 
-    // Cas ajout en tête de liste
-    auto elementListe2 = creerElementListe(personne6);
-    auto teteListe2 = ajouter(elementListe2, personne7);
+    // Ajout d'une personne en fin de liste
+    auto elementListe2 = creerElementListe(personne7);
+    auto teteListe2 = ajouter(elementListe2, personne6);
 
     assert(
-        teteListe2 == elementListe2 &&
         egalitePersonne(teteListe2->personne, personne7) &&
         egalitePersonne(teteListe2->suivant->personne, personne6) &&
         teteListe2->suivant->suivant == nullptr &&
-        "La personne7 est placée avent la personne6");
+        "Personne6 est placé à la fin de la liste");
 
-    // Cas ajout en fin de liste
-    auto elementListe3 = creerElementListe(personne7);
-    auto teteListe3 = ajouter(elementListe3, personne6);
+    // Ajout d'une personne en début de liste
+    auto elementListe3 = creerElementListe(personne6);
+    auto teteListe3 = ajouter(elementListe3, personne7);
 
     assert(
-        teteListe3 == elementListe3 &&
-        egalitePersonne(teteListe3->personne, personne6) &&
-        egalitePersonne(teteListe3->suivant->personne, personne7) &&
+        egalitePersonne(teteListe3->personne, personne7) &&
+        egalitePersonne(teteListe3->suivant->personne, personne6) &&
         teteListe3->suivant->suivant == nullptr &&
-        "La personne6 est placée avent la personne7");
+        "Personne7 est placé en début de liste");
 
-    // Cas ajout entre deux éléments
-    //auto elementListe4 = creerElementListe(personne7);
+    // Cas ajout d'un entre deux éléments existant
+    auto elementListe4 = creerElementListe(personne5);
+    auto teteListe4 = ajouter(elementListe4, personne6);
+    // personne7 s'insère entre personne5 et personne6
+    auto teteListe5 = ajouter(teteListe4, personne7);
 
-
+    assert(
+        egalitePersonne(teteListe5->personne, personne5) &&
+        egalitePersonne(teteListe5->suivant->personne, personne7) &&
+        egalitePersonne(teteListe5->suivant->suivant->personne, personne6) &&
+        teteListe5->suivant->suivant->suivant == nullptr &&
+        "Personne5 -> Personne7 -> Personne6");
 
     return 0;
 }
