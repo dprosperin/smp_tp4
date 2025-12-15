@@ -109,5 +109,14 @@ int main() {
         teteListe5->suivant->suivant->suivant == nullptr &&
         "Personne5 -> Personne7 -> Personne6");
 
+    // On test l'ajout d'une personne qui existe déjà dans une liste de 3 éléments
+    auto teteListe6 = ajouter(teteListe5, personne7);
+    
+    assert(
+        egalitePersonne(teteListe6->personne, personne5) &&
+        egalitePersonne(teteListe6->suivant->personne, personne7) &&
+        egalitePersonne(teteListe6->suivant->suivant->personne, personne6) &&
+        teteListe6->suivant->suivant->suivant == nullptr &&
+        "Personne5 -> Personne7 -> Personne6");
     return 0;
 }
