@@ -129,5 +129,54 @@ int main() {
     cout << "=== liste4 ===" << endl;
     afficher(teteListe5);
 
+    /*  ============ Test rechercher ============ */
+    // L'élément n'existe pas
+    assert(rechercher(teteListe5, personne3) == -1 &&
+        "L'élément n'est pas présent dans la liste");
+    // L'élément est en milieu de liste
+    assert(rechercher(teteListe5, personne7) == 1 &&
+        "Personne7 est situé à la position 1 dans la liste");
+    // L'élément est en fin de liste
+    assert(rechercher(teteListe5, personne6) == 2 &&
+        "Personne6 est situé à la position 2 dans la liste");
+    // L'élément est en début de liste
+    assert(rechercher(teteListe5, personne5) == 0 &&
+        "Personne5 est situé à la position 0 dans la liste");
+
+    /*  ============ Test supprimer ============ */
+    // L'élément n'existe pas
+    auto supp1 = supprimer(teteListe5, personne3);
+
+    assert(supp1 == teteListe5 &&
+           egalitePersonne(teteListe5->personne, personne5) &&
+           egalitePersonne(teteListe5->suivant->personne, personne7) &&
+           egalitePersonne(teteListe5->suivant->suivant->personne, personne6) &&
+           teteListe5->suivant->suivant->suivant == nullptr &&
+           "personne3 n'est pas dans la liste donc rien n'est supprimé");
+
+    // L'élément est en milieu de liste
+    auto supp2 = supprimer(teteListe5, personne7);
+
+    assert(supp2 == teteListe5 &&
+           egalitePersonne(teteListe5->personne, personne5) &&
+           egalitePersonne(teteListe5->suivant->personne, personne6) &&
+           teteListe5->suivant->suivant == nullptr &&
+           "personne7 est supprimé");
+
+    // L'élément est en fin de liste
+    auto supp3 = supprimer(supp2, personne6);
+
+    assert(supp3 == teteListe5 &&
+           egalitePersonne(teteListe5->personne, personne5) &&
+           teteListe5->suivant == nullptr &&
+           "personne6 est supprimé");
+
+    // L'élément est en début de liste
+    auto supp4 = supprimer(supp3, personne5);
+
+    assert(supp4 == nullptr &&
+          "la liste est vide");
+
+
     return 0;
 }

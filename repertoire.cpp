@@ -81,3 +81,22 @@ void detruire(elementListe *teteListe) {
         delete it_temps;
     }
 }
+
+elementListe * supprimer(elementListe *teteListe, const Personne &personne) {
+    elementListe *it = teteListe;
+    elementListe *itPrecedent = teteListe;
+
+    while (it != nullptr) {
+        if (egalitePersonne(it->personne, personne)) {
+            if (teteListe == it && it->suivant == nullptr) {
+                // S'il n'y a qu'un seul élément dans la liste à supprimer
+                return nullptr;
+            }
+            itPrecedent->suivant = it->suivant;
+        }
+
+        itPrecedent = it;
+        it = it->suivant;
+    }
+    return teteListe;
+}

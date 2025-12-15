@@ -10,5 +10,6 @@
 elementListe* ajouter(elementListe* teteListe, const Personne& nouvPersonne);
 void afficher(elementListe* teteListe);
 int rechercher(elementListe* teteListe, const Personne& personne);
+elementListe* supprimer(elementListe* teteListe, const Personne& personne);
 
 #endif //SMP_TP4_REPERTOIRE_H
