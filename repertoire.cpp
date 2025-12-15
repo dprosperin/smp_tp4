@@ -100,3 +100,4 @@ elementListe * supprimer(elementListe *teteListe, const Personne &personne) {
     }
     return teteListe;
 }
+

@@ -177,6 +177,24 @@ int main() {
     assert(supp4 == nullptr &&
           "la liste est vide");
 
+    /* Création d'un répertoire de 1000 personnes */
+    clock_t tpsCreationRepertoire1000personnes = clock();
+    auto repertoire1000personnes = creerElementListe(genererPersonne());
+
+    for (auto i = 0; i < 1000;i++) {
+        repertoire1000personnes = ajouter(repertoire1000personnes, genererPersonne());
+    }
+
+    cout << "Le temps de création d'un répertoire contenant 1000 personnes est de " << clock_diff(
+        tpsCreationRepertoire1000personnes) << " secondes" << endl;
+
+    /* Affichage d'un répertoire de 1000 personnes */
+    clock_t tpsAfficherRepertoire1000personnes = clock();
+
+    afficher(repertoire1000personnes);
+
+    cout << "Le temps d'afficher un répertoire contenant 1000 personnes est de " << clock_diff(
+        tpsAfficherRepertoire1000personnes) << " secondes" << endl;
 
     return 0;
 }

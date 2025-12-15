@@ -15,7 +15,6 @@ struct Personne {
 struct elementListe {
     Personne personne;
     elementListe* suivant;
-    elementListe* precedent;
 };
 
 #endif //SMP_TP4_TYPE_DEF_H

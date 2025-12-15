@@ -21,7 +21,6 @@ elementListe* creerElementListe(Personne personne) {
     auto nouv_elementListe       = new elementListe();
     nouv_elementListe->personne  = std::move(personne);
     nouv_elementListe->suivant   = nullptr;
-    nouv_elementListe->precedent = nullptr;
 
     return nouv_elementListe;
 }
@@ -51,5 +50,9 @@ bool comparerPersonne(const Personne& personne1, const Personne& personne2) {
         return personne1.numero < personne2.numero;
 
     return false;
+}
+
+float clock_diff(clock_t clock1) {
+    return static_cast<float>(clock() - clock1)/CLOCKS_PER_SEC;
 }
 
