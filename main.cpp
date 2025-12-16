@@ -227,6 +227,8 @@ int main() {
     cout << "Le temps de supprimer 100 personnes dans un répertoire contenant 1000 personnes est de " << tpsSupprimer100personnes <<
             " secondes" << endl;
 
+    /* Test des équivalents utilisant les tableaux */
+
 
     return 0;
 }

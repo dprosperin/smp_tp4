@@ -97,3 +97,41 @@ elementListe * supprimer(elementListe *teteListe, const Personne &personne) {
     return teteListe;
 }
 
+TabPersonne ajouter(TabPersonne &tab_personne, const Personne &nouvPersonne) {
+    auto it = tab_personne.begin();
+
+    while (it != tab_personne.end() && comparerPersonne(*it, nouvPersonne)) {
+        ++it;
+    }
+
+    tab_personne.insert(it, nouvPersonne);
+
+    return tab_personne;
+}
+
+void afficher(const TabPersonne &tab_personne) {
+    for (const Personne& personne : tab_personne) {
+        affichagePersonne(personne);
+    }
+}
+
+int rechercher(const TabPersonne &tab_personne, const Personne &personne) {
+    for (int i = 0; i < tab_personne.size(); i++) {
+        if (egalitePersonne(personne, tab_personne[i])) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+TabPersonne supprimer(TabPersonne &tab_personne, const Personne &personne) {
+    for (auto it = tab_personne.begin(); it != tab_personne.end(); ++it) {
+        if (egalitePersonne(*it, personne)) {
+            tab_personne.erase(it);
+            return tab_personne;
+        }
+    }
+
+    return tab_personne;
+}
+
