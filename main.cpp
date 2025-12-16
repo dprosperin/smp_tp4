@@ -178,23 +178,55 @@ int main() {
           "la liste est vide");
 
     /* Création d'un répertoire de 1000 personnes */
-    clock_t tpsCreationRepertoire1000personnes = clock();
-    auto repertoire1000personnes = creerElementListe(genererPersonne());
+    clock_t debut = clock();
+    auto nouvPersonne = genererPersonne();
+    auto repertoire1000personnes = creerElementListe(nouvPersonne);
 
-    for (auto i = 0; i < 1000;i++) {
-        repertoire1000personnes = ajouter(repertoire1000personnes, genererPersonne());
+    for (auto i = 0; i < 1000; i++) {
+        nouvPersonne = genererPersonne();
+        repertoire1000personnes = ajouter(repertoire1000personnes, nouvPersonne);
     }
 
-    cout << "Le temps de création d'un répertoire contenant 1000 personnes est de " << clock_diff(
-        tpsCreationRepertoire1000personnes) << " secondes" << endl;
+    float tpsCreation1000personnes = clock_diff(debut);
 
     /* Affichage d'un répertoire de 1000 personnes */
-    clock_t tpsAfficherRepertoire1000personnes = clock();
+    debut = clock();
 
     afficher(repertoire1000personnes);
 
-    cout << "Le temps d'afficher un répertoire contenant 1000 personnes est de " << clock_diff(
-        tpsAfficherRepertoire1000personnes) << " secondes" << endl;
+    float tpsAffichage1000personnes = clock_diff(debut);
+
+    /* Recherche de 100 personnes */
+    debut = clock();
+    Personne personneRechercher = genererPersonne();
+
+    for (auto i = 0; i < 100; i++) {
+        personneRechercher = genererPersonne();
+        rechercher(repertoire1000personnes, personneRechercher);
+    }
+
+    float tpsRecherche100personnes = clock_diff(debut);
+
+    /* Suppression de 100 personnes */
+    debut = clock();
+    Personne personneSupprimer = genererPersonne();
+
+    for (auto i = 0; i < 100; i++) {
+        personneSupprimer = genererPersonne();
+        supprimer(repertoire1000personnes, personneSupprimer);
+    }
+
+    float tpsSupprimer100personnes = clock_diff(debut);
+
+    cout << "Le temps de création d'un répertoire contenant 1000 personnes est de " << tpsCreation1000personnes <<
+            " secondes" << endl;
+    cout << "Le temps d'afficher un répertoire contenant 1000 personnes est de " << tpsAffichage1000personnes <<
+            " secondes" << endl;
+    cout << "Le temps de rechercher 100 personnes dans un répertoire contenant 1000 personnes est de " << tpsRecherche100personnes <<
+            " secondes" << endl;
+    cout << "Le temps de supprimer 100 personnes dans un répertoire contenant 1000 personnes est de " << tpsSupprimer100personnes <<
+            " secondes" << endl;
+
 
     return 0;
 }

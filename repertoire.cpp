@@ -4,50 +4,46 @@
 
 #include "repertoire.h"
 
-elementListe* ajouter(elementListe* teteListe, const Personne& nouvPersonne) {
-    auto it           = teteListe;
-    auto itPrecedent  = teteListe;
-    auto nouvElementListe         = creerElementListe(nouvPersonne);
-
-    while (it->suivant != nullptr) {
-
-        if (egalitePersonne(it->personne, nouvPersonne)) {
-            // La personne existe déjà
-            return teteListe;
-        }
-
-        if (comparerPersonne(nouvPersonne, it->personne)) {
-            // On est entre 2 éléments
-            itPrecedent->suivant = nouvElementListe;
-            nouvElementListe->suivant = it;
-            return teteListe;
-        }
-
-        itPrecedent = it;
-        it = it->suivant;
+elementListe* ajouter(elementListe* teteListe, const Personne& nouvPersonne)
+{
+    // Cas liste vide
+    if (teteListe == nullptr) {
+        return creerElementListe(nouvPersonne);
     }
 
-    if (egalitePersonne(it->personne, nouvPersonne)) {
+    elementListe* courant = teteListe;
+    elementListe* precedent = nullptr;
+
+    // Parcours de la liste
+    while (courant != nullptr) {
+
         // La personne existe déjà
-        return teteListe;
-    }
-
-    if (comparerPersonne(nouvPersonne, it->personne)) {
-        // nouvPersonne doit être placé avant it->personne
-        if (it == teteListe) {
-            // On est en début de liste
-            nouvElementListe->suivant = teteListe;
-            return nouvElementListe;
+        if (egalitePersonne(courant->personne, nouvPersonne)) {
+            return teteListe;
         }
 
-        // On est entre 2 éléments
-        itPrecedent->suivant = nouvElementListe;
-        nouvElementListe->suivant = it;
-        return teteListe;
+        // On a trouvé la bonne position
+        if (comparerPersonne(nouvPersonne, courant->personne)) {
+            elementListe* nouv = creerElementListe(nouvPersonne);
+
+            if (precedent == nullptr) {
+                // Insertion en tête
+                nouv->suivant = teteListe;
+                return nouv;
+            } else {
+                // Insertion entre deux éléments
+                precedent->suivant = nouv;
+                nouv->suivant = courant;
+                return teteListe;
+            }
+        }
+
+        precedent = courant;
+        courant = courant->suivant;
     }
 
-    // nouvPersonne doit être placé après it->personne
-    it->suivant = nouvElementListe;
+    // Insertion en fin de liste
+    precedent->suivant = creerElementListe(nouvPersonne);
     return teteListe;
 }
 
