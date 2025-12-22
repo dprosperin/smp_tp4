@@ -286,19 +286,54 @@ int main() {
     assert(
         tabPersonne.size() == 4 &&
         egalitePersonne(tabPersonne[0], personne5) &&
-        egalitePersonne(tabPersonne[1], personne3) &&
-        egalitePersonne(tabPersonne[2], personne7) &&
+        egalitePersonne(tabPersonne[1], personne7) &&
+        egalitePersonne(tabPersonne[2], personne3) &&
         egalitePersonne(tabPersonne[3], personne6) &&
-        "tabPersonne contient : personne5, personne3, personne7, personne6");
+        "tabPersonne contient : personne5, personne7, personne3, personne6");
 
     /* ============ Test de rechercher ============== */
     // Rechercher une personne existante
-    assert(rechercher(tabPersonne, personne7) == 3 &&
-        "personne7 est en position 3 dans tabPersonne");
+    assert(rechercher(tabPersonne, personne7) == 1 &&
+        "personne7 est en position 1 dans tabPersonne");
 
     // Rechercher une personne inexistante
     assert(rechercher(tabPersonne, personne1) == -1 &&
         "personne1 n'est pas présente dans tabPersonne");
+
+    /*  ============ Test de supprimer ============== */
+    // Supprimer une personne d'un tableau vide
+    TabPersonne tabVide = {};
+
+    supprimer(tabVide, personne7);
+
+    assert(tabVide.empty() && "tabVide est vide");
+    // Supprimer une personne en début de tableau
+    supprimer(tabPersonne, personne5);
+
+    assert(
+        tabPersonne.size() == 3 &&
+        egalitePersonne(tabPersonne[0], personne7) &&
+        egalitePersonne(tabPersonne[1], personne3) &&
+        egalitePersonne(tabPersonne[2], personne6) &&
+        "tabPersonne contient : personne7, personne3, personne6");
+
+    // Supprimer une personne en fin de tableau
+    supprimer(tabPersonne, personne6);
+
+    assert(
+        tabPersonne.size() == 2 &&
+        egalitePersonne(tabPersonne[0], personne7) &&
+        egalitePersonne(tabPersonne[1], personne3) &&
+        "tabPersonne contient : personne7, personne3");
+
+    // Supprimer une personne qui n'est pas dans le tableau
+    supprimer(tabPersonne, personne6);
+
+    assert(
+        tabPersonne.size() == 2 &&
+        egalitePersonne(tabPersonne[0], personne7) &&
+        egalitePersonne(tabPersonne[1], personne3) &&
+        "tabPersonne contient : personne7, personne3");
 
     return 0;
 }

@@ -100,8 +100,19 @@ elementListe * supprimer(elementListe *teteListe, const Personne &personne) {
 TabPersonne ajouter(TabPersonne &tab_personne, const Personne &nouvPersonne) {
     auto it = tab_personne.begin();
 
-    while (it != tab_personne.end() && comparerPersonne(*it, nouvPersonne)) {
-        ++it;
+    while (it != tab_personne.end()) {
+        if (egalitePersonne(*it, nouvPersonne))
+        {
+            return tab_personne;
+        }
+
+        if (comparerPersonne(*it, nouvPersonne))
+        {
+            ++it;
+        } else
+        {
+            break;
+        }
     }
 
     tab_personne.insert(it, nouvPersonne);
