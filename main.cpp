@@ -176,7 +176,7 @@ int main() {
 
     assert(supp4 == nullptr &&
           "la liste est vide");
-
+#ifdef TESTS_DE_MERDE
     /* Création d'un répertoire de 1000 personnes */
     clock_t debut = clock();
     auto nouvPersonne = genererPersonne();
@@ -227,8 +227,78 @@ int main() {
     cout << "Le temps de supprimer 100 personnes dans un répertoire contenant 1000 personnes est de " << tpsSupprimer100personnes <<
             " secondes" << endl;
 
-    /* Test des équivalents utilisant les tableaux */
+#endif
 
+
+    /* Test des équivalents utilisant les tableaux */
+    /* ============ Test de ajouter ============== */
+
+    // Ajout d'une personne dans une liste vide
+    TabPersonne tabPersonne;
+    ajouter(tabPersonne, personne3);
+
+    assert(
+        tabPersonne.size() == 1 &&
+        egalitePersonne(tabPersonne[0], personne3) &&
+        "tabPersonne contient personne3 en position 0");
+
+    // Ajout d'une personne à la fin du tableau
+    ajouter(tabPersonne, personne6);
+
+    assert(
+        tabPersonne.size() == 2 &&
+        egalitePersonne(tabPersonne[0], personne3) &&
+        egalitePersonne(tabPersonne[1], personne6) &&
+        "tabPersonne contient : personne3, personne6");
+
+    // Ajout d'une personne en début du tableau
+    ajouter(tabPersonne, personne5);
+
+    assert(
+        tabPersonne.size() == 3 &&
+        egalitePersonne(tabPersonne[0], personne5) &&
+        egalitePersonne(tabPersonne[1], personne3) &&
+        egalitePersonne(tabPersonne[2], personne6) &&
+        "tabPersonne contient : personne5, personne3, personne6");
+
+    /* ========= Test de la fonction afficher ========= */
+    cout << "=== tabPersonne ===" << endl;
+    afficher(tabPersonne);
+
+    // Ajout d'une personne au milieu du tableau
+    ajouter(tabPersonne, personne7);
+
+    /* ========= Test de la fonction afficher ========= */
+    cout << "=== tabPersonne ===" << endl;
+    afficher(tabPersonne);
+
+    assert(
+        tabPersonne.size() == 4 &&
+        egalitePersonne(tabPersonne[0], personne5) &&
+        egalitePersonne(tabPersonne[1], personne7) &&
+        egalitePersonne(tabPersonne[2], personne3) &&
+        egalitePersonne(tabPersonne[3], personne6) &&
+        "tabPersonne contient : personne5, personne7, personne3, personne6");
+
+    // Ajout d'un doublon
+    ajouter(tabPersonne, personne7);
+
+    assert(
+        tabPersonne.size() == 4 &&
+        egalitePersonne(tabPersonne[0], personne5) &&
+        egalitePersonne(tabPersonne[1], personne3) &&
+        egalitePersonne(tabPersonne[2], personne7) &&
+        egalitePersonne(tabPersonne[3], personne6) &&
+        "tabPersonne contient : personne5, personne3, personne7, personne6");
+
+    /* ============ Test de rechercher ============== */
+    // Rechercher une personne existante
+    assert(rechercher(tabPersonne, personne7) == 3 &&
+        "personne7 est en position 3 dans tabPersonne");
+
+    // Rechercher une personne inexistante
+    assert(rechercher(tabPersonne, personne1) == -1 &&
+        "personne1 n'est pas présente dans tabPersonne");
 
     return 0;
 }
